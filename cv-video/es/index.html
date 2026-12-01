@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1.0" />
+    <title>Edgar Delgadillo Cortez — Animated CV (ES)</title>
+    <style>
+      @font-face {
+        font-family: 'Space Grotesk';
+        src: url('assets/fonts/SpaceGrotesk-700.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        src: url('assets/fonts/PlusJakartaSans-500.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        src: url('assets/fonts/PlusJakartaSans-700.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        src: url('assets/fonts/PlusJakartaSans-800.woff2') format('woff2');
+        font-weight: 800;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('assets/fonts/JetBrainsMono-600.woff2') format('woff2');
+        font-weight: 600;
+        font-style: normal;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #060b16;
+        color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #060b16;
+      }
+
+      /* Blueprint Dot-Matrix Engineering Grid */
+      .blueprint-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(56, 189, 248, 0.22) 1.5px, transparent 1.5px);
+        background-size: 40px 40px;
+        opacity: 0.55;
+        z-index: 0;
+      }
+
+      .hud-chrome {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        pointer-events: none;
+      }
+
+      .hud-top {
+        position: absolute;
+        top: 38px;
+        left: 96px;
+        right: 96px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .hud-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: #0d1629;
+        border: 1.5px solid rgba(56, 189, 248, 0.3);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 17px;
+        font-weight: 600;
+        color: #cbd5e1;
+        letter-spacing: 0.06em;
+      }
+
+      .hud-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #10b981;
+      }
+
+      .hud-eq {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 5px;
+        height: 22px;
+      }
+
+      .hud-eq span {
+        width: 5px;
+        height: 18px;
+        border-radius: 4px;
+        background: #38bdf8;
+        transform-origin: bottom center;
+      }
+
+      .hud-progress-track {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 8px;
+        background: rgba(148, 163, 184, 0.16);
+      }
+
+      .hud-progress-fill {
+        width: 100%;
+        height: 100%;
+        background: #38bdf8;
+        transform-origin: left center;
+      }
+
+      /* Scenes (all clips stay strictly inside 90% action-safe box) */
+      .scene-clip {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+
+      .scene-inner {
+        position: absolute;
+        inset: 118px 96px 146px 96px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* Captions (strictly inside 80% title-safe bottom zone) */
+      .caption-clip {
+        position: absolute;
+        left: 192px;
+        right: 192px;
+        bottom: 42px;
+        z-index: 50;
+        display: flex;
+        justify-content: center;
+      }
+
+      .caption-box {
+        padding: 16px 32px;
+        border-radius: 18px;
+        background: rgba(9, 15, 29, 0.94);
+        border: 2px solid rgba(56, 189, 248, 0.38);
+        font-size: 27px;
+        font-weight: 700;
+        color: #f8fafc;
+        text-align: center;
+        line-height: 1.3;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      }
+
+      /* ---------- SCENE 1: HERO INTRO ---------- */
+      .s1-layout {
+        display: flex;
+        align-items: center;
+        gap: 76px;
+        height: 100%;
+      }
+
+      .char-stage {
+        position: relative;
+        width: 470px;
+        height: 470px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .char-ring-outer {
+        position: absolute;
+        inset: 0;
+        width: 470px;
+        height: 470px;
+      }
+
+      .char-avatar {
+        width: 396px;
+        height: 396px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 5px solid #38bdf8;
+        background: #0a1020;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      }
+
+      .char-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .char-online-pill {
+        position: absolute;
+        bottom: 16px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: #0d1629;
+        border: 2px solid #10b981;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 18px;
+        font-weight: 600;
+        color: #34d399;
+        letter-spacing: 0.06em;
+      }
+
+      .s1-copy {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .eyebrow-chip {
+        display: inline-flex;
+        align-self: flex-start;
+        padding: 11px 22px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.14);
+        border: 2px solid #38bdf8;
+        color: #38bdf8;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+
+      .hero-name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 108px;
+        font-weight: 700;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        color: #f8fafc;
+      }
+
+      .hero-name span {
+        color: #38bdf8;
+      }
+
+      .s1-badges {
+        display: flex;
+        gap: 18px;
+        margin-top: 8px;
+      }
+
+      .stat-pill {
+        padding: 16px 26px;
+        border-radius: 16px;
+        background: #0d1629;
+        border: 2px solid rgba(148, 163, 184, 0.28);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 22px;
+        font-weight: 600;
+        color: #f8fafc;
+      }
+
+      .stat-pill--amber {
+        border-color: #f59e0b;
+        color: #fbbf24;
+      }
+
+      /* ---------- SCENE HEADER ---------- */
+      .scene-kicker {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 22px;
+        font-weight: 600;
+        color: #38bdf8;
+        letter-spacing: 0.09em;
+        margin-bottom: 28px;
+      }
+
+      /* ---------- SCENE 2: SYSTEMS ARCHITECTURE ---------- */
+      .s2-grid {
+        display: flex;
+        align-items: center;
+        gap: 48px;
+      }
+
+      .s2-char-card {
+        width: 410px;
+        flex-shrink: 0;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #0d1629;
+        border: 3px solid #38bdf8;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      }
+
+      .s2-char-card img {
+        width: 410px;
+        height: 410px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .s2-char-footer {
+        padding: 18px 24px;
+        background: #0a1020;
+        border-top: 2px solid rgba(56, 189, 248, 0.25);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 19px;
+        font-weight: 600;
+        color: #38bdf8;
+        text-align: center;
+        letter-spacing: 0.06em;
+      }
+
+      .arch-board {
+        position: relative;
+        flex: 1;
+        height: 540px;
+        border-radius: 28px;
+        background: #0a1222;
+        border: 2px solid rgba(148, 163, 184, 0.24);
+        padding: 36px;
+      }
+
+      .arch-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .arch-nodes {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px 56px;
+        height: 100%;
+        align-content: center;
+      }
+
+      .arch-node {
+        padding: 28px 30px;
+        border-radius: 22px;
+        background: #0f1b33;
+        border: 2.5px solid var(--node-color, #38bdf8);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      }
+
+      .arch-node-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .arch-node-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--node-color, #38bdf8);
+      }
+
+      .arch-node-id {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 16px;
+        color: var(--node-color, #38bdf8);
+      }
+
+      .arch-node h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: #f8fafc;
+        margin-bottom: 10px;
+      }
+
+      .arch-node p {
+        font-size: 20px;
+        font-weight: 500;
+        color: #cbd5e1;
+        line-height: 1.35;
+      }
+
+      /* ---------- SCENE 3: PRODUCTION IMPACT ---------- */
+      .s3-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .prod-card {
+        padding: 34px 30px;
+        border-radius: 26px;
+        background: #0d1629;
+        border: 2px solid rgba(148, 163, 184, 0.22);
+        border-top: 7px solid var(--card-accent, #38bdf8);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+      }
+
+      .prod-badge {
+        align-self: flex-start;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--card-accent, #38bdf8);
+        letter-spacing: 0.06em;
+      }
+
+      .prod-card h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+
+      .prod-card p {
+        font-size: 22px;
+        color: #cbd5e1;
+        line-height: 1.45;
+        flex: 1;
+      }
+
+      .prod-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .prod-tag {
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: #14223d;
+        border: 1.5px solid rgba(148, 163, 184, 0.25);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 17px;
+        color: #e2e8f0;
+      }
+
+      /* ---------- SCENE 4: CERTIFICATIONS & EDUCATION ---------- */
+      .s4-certs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-bottom: 32px;
+      }
+
+      .cert-tile {
+        padding: 32px 28px;
+        border-radius: 24px;
+        background: #0d1629;
+        border: 2px solid rgba(148, 163, 184, 0.22);
+        border-top: 7px solid var(--cert-accent, #f59e0b);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .cert-issuer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 18px;
+        color: #fb7185;
+        letter-spacing: 0.14em;
+      }
+
+      .cert-year {
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: rgba(56, 189, 248, 0.14);
+        color: #38bdf8;
+        letter-spacing: 0.04em;
+      }
+
+      .cert-tile h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 40px;
+        font-weight: 700;
+        color: #f8fafc;
+        line-height: 1.1;
+      }
+
+      .cert-level {
+        font-size: 23px;
+        font-weight: 700;
+        color: var(--cert-accent, #f59e0b);
+      }
+
+      .s4-bottom {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+      }
+
+      .edu-bar {
+        padding: 26px 32px;
+        border-radius: 22px;
+        background: #0d1629;
+        border: 2px solid rgba(148, 163, 184, 0.22);
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .edu-logo {
+        width: 92px;
+        height: 92px;
+        border-radius: 18px;
+        background: #060b16;
+        border: 2px solid rgba(148, 163, 184, 0.28);
+        padding: 8px;
+        flex-shrink: 0;
+      }
+
+      .edu-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .edu-bar h4 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 32px;
+        color: #f8fafc;
+        margin-bottom: 6px;
+      }
+
+      .edu-bar p {
+        font-size: 21px;
+        color: #cbd5e1;
+      }
+
+      .lang-card {
+        padding: 24px 30px;
+        border-radius: 22px;
+        background: #0d1629;
+        border: 2px solid rgba(148, 163, 184, 0.22);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .lang-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .lang-row span {
+        font-size: 20px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+
+      .lang-track {
+        height: 12px;
+        border-radius: 999px;
+        background: #172540;
+        overflow: hidden;
+      }
+
+      .lang-fill {
+        height: 100%;
+        border-radius: 999px;
+        transform-origin: left center;
+      }
+
+      /* ---------- SCENE 5: FINALE CTA ---------- */
+      .s5-layout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 72px;
+        height: 100%;
+      }
+
+      .s5-card {
+        flex: 1;
+        max-width: 1020px;
+        padding: 52px 56px;
+        border-radius: 32px;
+        background: #0d1629;
+        border: 3px solid #38bdf8;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .s5-headline {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 74px;
+        font-weight: 700;
+        line-height: 1.04;
+        color: #f8fafc;
+      }
+
+      .s5-role {
+        font-size: 28px;
+        font-weight: 600;
+        color: #cbd5e1;
+      }
+
+      .s5-url-pill {
+        align-self: flex-start;
+        padding: 18px 34px;
+        border-radius: 999px;
+        background: #38bdf8;
+        color: #031322;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin-top: 6px;
+      }
+
+      .s5-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 20px;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="stage"
+      data-composition-id="cv-edgar-es"
+      data-start="0"
+      data-duration="29.62"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Persistent Blueprint Background & HUD -->
+      <div id="bg-grid" class="clip blueprint-grid" data-start="0" data-duration="29.62" data-track-index="0"></div>
+
+      <div id="hud-overlay" class="clip hud-chrome" data-start="0" data-duration="29.62" data-track-index="1">
+        <div class="hud-top">
+          <div class="hud-pill">
+            <span class="hud-dot"></span>
+            <span>SYS.CV // EDGAR DELGADILLO // ES</span>
+          </div>
+          <div class="hud-pill">
+            <div class="hud-eq">
+              <span id="eq-1"></span>
+              <span id="eq-2"></span>
+              <span id="eq-3"></span>
+              <span id="eq-4"></span>
+            </div>
+            <span>1920×1080 • 30FPS</span>
+          </div>
+        </div>
+        <div class="hud-progress-track">
+          <div id="hud-progress-fill" class="hud-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- SCENE 1: HOOK & CHARACTER INTRO -->
+      <section
+        id="scene-1"
+        class="clip scene-clip"
+        data-start="0"
+        data-duration="5.34"
+        data-track-index="2"
+      >
+        <div class="scene-inner">
+          <div class="s1-layout">
+            <div id="s1-char-stage" class="char-stage">
+              <svg id="s1-ring" class="char-ring-outer" viewBox="0 0 470 470" fill="none">
+                <circle cx="235" cy="235" r="224" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="14 14" />
+                <circle cx="235" cy="235" r="210" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="2" />
+              </svg>
+              <div id="s1-avatar" class="char-avatar">
+                <img src="assets/edgar-wave.jpg" alt="Edgar Delgadillo character" />
+              </div>
+              <div id="s1-online" class="char-online-pill">CDMX • UNAM</div>
+            </div>
+
+            <div class="s1-copy">
+              <div id="s1-eyebrow" class="eyebrow-chip">INGENIERO FULL-STACK & ESPECIALISTA EN IA</div>
+              <h1 id="s1-title" class="hero-name">Edgar<br /><span>Delgadillo</span></h1>
+              <div class="s1-badges">
+                <div id="s1-b1" class="stat-pill">3+ AÑOS EN PRODUCCIÓN</div>
+                <div id="s1-b2" class="stat-pill stat-pill--amber">3× ORACLE CLOUD 2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: SYSTEMS ARCHITECTURE (SINERGY SOLUTIONS) -->
+      <section
+        id="scene-2"
+        class="clip scene-clip"
+        data-start="5.34"
+        data-duration="7.56"
+        data-track-index="2"
+      >
+        <div class="scene-inner">
+          <div id="s2-kicker" class="scene-kicker">01 // SINERGY SOLUTIONS — CONSULTOR DE SOFTWARE E IA</div>
+          <div class="s2-grid">
+            <div id="s2-char" class="s2-char-card">
+              <img src="assets/edgar-builder.jpg" alt="Edgar coding with laptop" />
+              <div class="s2-char-footer">FLUJOS AGÉNTICOS & LLMs</div>
+            </div>
+
+            <div id="s2-board" class="arch-board">
+              <svg class="arch-svg" viewBox="0 0 1240 540" fill="none">
+                <path id="wire-1" d="M 555 155 L 685 155" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+                <path id="wire-2" d="M 940 235 L 940 305" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round" />
+                <path id="wire-3" d="M 685 385 L 555 385" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+                <path id="wire-4" d="M 300 305 L 300 235" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+                <circle id="pkt-1" cx="555" cy="155" r="9" fill="#38bdf8" />
+                <circle id="pkt-2" cx="940" cy="235" r="9" fill="#8b5cf6" />
+                <circle id="pkt-3" cx="685" cy="385" r="9" fill="#10b981" />
+                <circle id="pkt-4" cx="300" cy="305" r="9" fill="#f59e0b" />
+              </svg>
+
+              <div class="arch-nodes">
+                <div id="arch-n1" class="arch-node" style="--node-color: #38bdf8;">
+                  <div class="arch-node-top">
+                    <span class="arch-node-id">NODE_01</span>
+                    <span class="arch-node-dot"></span>
+                  </div>
+                  <h3>LLMs y Agentes</h3>
+                  <p>OpenAI GPT • Gemini • Claude • Anti-Gravity</p>
+                </div>
+                <div id="arch-n2" class="arch-node" style="--node-color: #8b5cf6;">
+                  <div class="arch-node-top">
+                    <span class="arch-node-id">NODE_02</span>
+                    <span class="arch-node-dot"></span>
+                  </div>
+                  <h3>AI Skills & Calidad</h3>
+                  <p>UI/UX Systems • Refactor • Unit Tests</p>
+                </div>
+                <div id="arch-n3" class="arch-node" style="--node-color: #10b981;">
+                  <div class="arch-node-top">
+                    <span class="arch-node-id">NODE_03</span>
+                    <span class="arch-node-dot"></span>
+                  </div>
+                  <h3>Plataformas Core</h3>
+                  <p>Node.js • Python • React • Módulos RRHH</p>
+                </div>
+                <div id="arch-n4" class="arch-node" style="--node-color: #f59e0b;">
+                  <div class="arch-node-top">
+                    <span class="arch-node-id">NODE_04</span>
+                    <span class="arch-node-dot"></span>
+                  </div>
+                  <h3>Cloud & Seguridad</h3>
+                  <p>Oracle OCI • OKE K8s • Docker • OWASP</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: PRODUCTION IMPACT -->
+      <section
+        id="scene-3"
+        class="clip scene-clip"
+        data-start="12.9"
+        data-duration="6.05"
+        data-track-index="2"
+      >
+        <div class="scene-inner">
+          <div id="s3-kicker" class="scene-kicker">02 // SISTEMAS REALES EN PRODUCCIÓN</div>
+          <div class="s3-cards">
+            <div id="prod-c1" class="prod-card" style="--card-accent: #f59e0b;">
+              <span class="prod-badge">EVENTOS & PAGOS</span>
+              <h3>Plataforma IMFUR</h3>
+              <p>Reservaciones, pagos en línea con Stripe, boletos QR/PDF y vistas móviles.</p>
+              <div class="prod-tags">
+                <span class="prod-tag">FastAPI</span><span class="prod-tag">Docker</span><span class="prod-tag">Cloud Run</span><span class="prod-tag">Stripe</span><span class="prod-tag">React Native</span>
+              </div>
+            </div>
+            <div id="prod-c2" class="prod-card" style="--card-accent: #10b981;">
+              <span class="prod-badge">IMPACTO SOCIAL</span>
+              <h3>Sistema AFECCI A.C.</h3>
+              <p>Monitoreo responsivo de pacientes, diseño desde Figma y datos con SheetJS.</p>
+              <div class="prod-tags">
+                <span class="prod-tag">HTML5/CSS3</span><span class="prod-tag">Figma</span><span class="prod-tag">SheetJS</span><span class="prod-tag">MySQL</span><span class="prod-tag">Firestore</span>
+              </div>
+            </div>
+            <div id="prod-c3" class="prod-card" style="--card-accent: #8b5cf6;">
+              <span class="prod-badge">MÓVIL NATIVO</span>
+              <h3>App Cloud Android</h3>
+              <p>Consumo de APIs REST, caché de imágenes y sincronización en tiempo real.</p>
+              <div class="prod-tags">
+                <span class="prod-tag">Kotlin</span><span class="prod-tag">Jetpack Compose</span><span class="prod-tag">Retrofit</span><span class="prod-tag">Firebase</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: 3x ORACLE CLOUD CERTIFIED & UNAM -->
+      <section
+        id="scene-4"
+        class="clip scene-clip"
+        data-start="18.95"
+        data-duration="4.69"
+        data-track-index="2"
+      >
+        <div class="scene-inner">
+          <div id="s4-kicker" class="scene-kicker">03 // CERTIFICACIONES ORACLE CLOUD & EDUCACIÓN</div>
+          <div class="s4-certs">
+            <div id="cert-c1" class="cert-tile" style="--cert-accent: #f59e0b;">
+              <div class="cert-issuer">
+                <span>ORACLE</span>
+                <span class="cert-year">OCI 2025</span>
+              </div>
+              <h3>Data Science</h3>
+              <div class="cert-level">Professional</div>
+            </div>
+            <div id="cert-c2" class="cert-tile" style="--cert-accent: #38bdf8;">
+              <div class="cert-issuer">
+                <span>ORACLE</span>
+                <span class="cert-year">OCI 2025</span>
+              </div>
+              <h3>Generative AI</h3>
+              <div class="cert-level">Professional</div>
+            </div>
+            <div id="cert-c3" class="cert-tile" style="--cert-accent: #f43f5e;">
+              <div class="cert-issuer">
+                <span>ORACLE</span>
+                <span class="cert-year">OCI 2025</span>
+              </div>
+              <h3>AI Foundations</h3>
+              <div class="cert-level">Associate</div>
+            </div>
+          </div>
+
+          <div class="s4-bottom">
+            <div id="s4-edu" class="edu-bar">
+              <div class="edu-logo">
+                <img src="assets/unam-fes.png" alt="FES Aragón UNAM" />
+              </div>
+              <div>
+                <h4>FES Aragón • UNAM</h4>
+                <p>Ingeniería en Computación  |  Microsoft LaunchX</p>
+              </div>
+            </div>
+
+            <div id="s4-langs" class="lang-card">
+              <div class="lang-row">
+                <span>Español — Nativo</span>
+                <div class="lang-track">
+                  <div id="lang-fill-es" class="lang-fill" style="background: #38bdf8;"></div>
+                </div>
+              </div>
+              <div class="lang-row">
+                <span>Inglés — Avanzado C1</span>
+                <div class="lang-track">
+                  <div id="lang-fill-en" class="lang-fill" style="background: #f59e0b;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: FINALE CTA -->
+      <section
+        id="scene-5"
+        class="clip scene-clip"
+        data-start="23.64"
+        data-duration="5.98"
+        data-track-index="2"
+      >
+        <div class="scene-inner">
+          <div class="s5-layout">
+            <div id="s5-char-stage" class="char-stage">
+              <svg id="s5-ring" class="char-ring-outer" viewBox="0 0 470 470" fill="none">
+                <circle cx="235" cy="235" r="224" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="4" stroke-dasharray="16 12" />
+              </svg>
+              <div id="s5-avatar" class="char-avatar">
+                <img src="assets/edgar-wave.jpg" alt="Edgar waving goodbye" />
+              </div>
+            </div>
+
+            <div id="s5-card" class="s5-card">
+              <div class="eyebrow-chip">DISPONIBLE PARA PROYECTOS DE ALTO IMPACTO</div>
+              <h2 class="s5-headline">¡Construyamos algo grande!</h2>
+              <p class="s5-role">Edgar Delgadillo Cortez — Ingeniero de Software Full-Stack & Especialista en IA</p>
+              <div id="s5-url" class="s5-url-pill">portafolio-ed.web.app</div>
+              <div class="s5-links">
+                <span>github.com/EdgarDelga</span>
+                <span>•</span>
+                <span>edelgadillo112@gmail.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SYNCHRONIZED KINETIC CAPTIONS -->
+      <div id="cap-1" class="clip caption-clip" data-start="0.25" data-duration="4.97" data-track-index="4">
+        <div id="cap-box-1" class="caption-box">¿Buscas IA y full-stack en un solo perfil? Conoce a Edgar Delgadillo.</div>
+      </div>
+      <div id="cap-2" class="clip caption-clip" data-start="5.44" data-duration="7.34" data-track-index="4">
+        <div id="cap-box-2" class="caption-box">En Sinergy Solutions crea sistemas con LLMs, agentes de IA, seguridad OWASP y Oracle Cloud con Kubernetes.</div>
+      </div>
+      <div id="cap-3" class="clip caption-clip" data-start="13" data-duration="5.83" data-track-index="4">
+        <div id="cap-box-3" class="caption-box">Tres años en producción con FastAPI, Node, React, Docker, Stripe y apps en Kotlin.</div>
+      </div>
+      <div id="cap-4" class="clip caption-clip" data-start="19.05" data-duration="4.46" data-track-index="4">
+        <div id="cap-box-4" class="caption-box">Triple certificado Oracle Cloud en IA y Datos, UNAM e inglés C1.</div>
+      </div>
+      <div id="cap-5" class="clip caption-clip" data-start="23.74" data-duration="5.33" data-track-index="4">
+        <div id="cap-box-5" class="caption-box">¿Construimos tu próximo sistema? Visita portafolio-ed.web.app.</div>
+      </div>
+
+      <!-- MULTI-TRACK AUDIO: BGM + NEURAL VOICEOVER + TIMED SFX -->
+      <audio id="bgm" class="clip" data-start="0" data-duration="29.62" data-track-index="10" data-volume="0.22" src="assets/bgm.wav"></audio>
+      <audio id="vo-1" class="clip" data-start="0.25" data-duration="4.97" data-track-index="11" data-volume="1.0" src="assets/voice-es-s1.mp3"></audio>
+      <audio id="vo-2" class="clip" data-start="5.44" data-duration="7.34" data-track-index="11" data-volume="1.0" src="assets/voice-es-s2.mp3"></audio>
+      <audio id="vo-3" class="clip" data-start="13" data-duration="5.83" data-track-index="11" data-volume="1.0" src="assets/voice-es-s3.mp3"></audio>
+      <audio id="vo-4" class="clip" data-start="19.05" data-duration="4.46" data-track-index="11" data-volume="1.0" src="assets/voice-es-s4.mp3"></audio>
+      <audio id="vo-5" class="clip" data-start="23.74" data-duration="5.33" data-track-index="11" data-volume="1.0" src="assets/voice-es-s5.mp3"></audio>
+      <audio id="sfx-w1" class="clip" data-start="0.05" data-duration="0.36" data-track-index="12" data-volume="0.35" src="assets/sfx-whoosh.wav"></audio>
+      <audio id="sfx-w2" class="clip" data-start="5.34" data-duration="0.36" data-track-index="12" data-volume="0.35" src="assets/sfx-whoosh.wav"></audio>
+      <audio id="sfx-w3" class="clip" data-start="12.9" data-duration="0.36" data-track-index="12" data-volume="0.35" src="assets/sfx-whoosh.wav"></audio>
+      <audio id="sfx-w4" class="clip" data-start="18.95" data-duration="0.36" data-track-index="12" data-volume="0.35" src="assets/sfx-whoosh.wav"></audio>
+      <audio id="sfx-w5" class="clip" data-start="23.64" data-duration="0.36" data-track-index="12" data-volume="0.35" src="assets/sfx-whoosh.wav"></audio>
+      <audio id="sfx-p1" class="clip" data-start="0.55" data-duration="0.18" data-track-index="13" data-volume="0.4" src="assets/sfx-pop.wav"></audio>
+      <audio id="sfx-p2" class="clip" data-start="5.89" data-duration="0.18" data-track-index="13" data-volume="0.38" src="assets/sfx-pop.wav"></audio>
+      <audio id="sfx-d1" class="clip" data-start="6.99" data-duration="0.28" data-track-index="13" data-volume="0.42" src="assets/sfx-data.wav"></audio>
+      <audio id="sfx-p3" class="clip" data-start="13.35" data-duration="0.18" data-track-index="13" data-volume="0.38" src="assets/sfx-pop.wav"></audio>
+      <audio id="sfx-p4" class="clip" data-start="13.95" data-duration="0.18" data-track-index="13" data-volume="0.38" src="assets/sfx-pop.wav"></audio>
+      <audio id="sfx-b1" class="clip" data-start="19.50" data-duration="0.55" data-track-index="13" data-volume="0.44" src="assets/sfx-badge.wav"></audio>
+      <audio id="sfx-fin" class="clip" data-start="24.09" data-duration="0.85" data-track-index="13" data-volume="0.45" src="assets/sfx-finale.wav"></audio>
+    </div>
+
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Global progress bar across exact video duration
+      tl.fromTo('#hud-progress-fill', { scaleX: 0 }, { scaleX: 1, duration: 29.62, ease: 'none' }, 0);
+
+      // Deterministic equalizer bars across timeline (no repeat: -1)
+      const eqBars = ['#eq-1', '#eq-2', '#eq-3', '#eq-4'];
+      const eqPattern = [
+        [0.35, 0.9, 0.55, 0.8],
+        [0.85, 0.4, 0.95, 0.45],
+        [0.5, 0.85, 0.35, 0.9],
+        [0.95, 0.55, 0.75, 0.35],
+      ];
+      for (let step = 0; step < Math.floor(29.62 * 4); step++) {
+        const t = step * 0.25;
+        const p = eqPattern[step % eqPattern.length];
+        eqBars.forEach((sel, idx) => {
+          tl.to(sel, { scaleY: p[idx], duration: 0.24, ease: 'sine.inOut' }, t);
+        });
+      }
+
+      // ---- SCENE 1 ANIMATIONS ----
+      const s1t = 0;
+      tl.from('#s1-avatar', { scale: 0.6, opacity: 0, duration: 0.75, ease: 'back.out(1.7)' }, s1t + 0.05);
+      tl.from('#s1-online', { y: 24, opacity: 0, duration: 0.5, ease: 'power3.out' }, s1t + 0.45);
+      tl.to('#s1-ring', { rotation: 180, duration: 5.34, ease: 'none' }, s1t);
+      tl.to('#s1-avatar', { y: -12, duration: 1.4, ease: 'sine.inOut' }, s1t + 0.85);
+      tl.to('#s1-avatar', { y: 0, duration: 1.4, ease: 'sine.inOut' }, s1t + 2.25);
+      tl.from('#s1-eyebrow', { x: -40, opacity: 0, duration: 0.55, ease: 'power3.out' }, s1t + 0.2);
+      tl.from('#s1-title', { y: 48, opacity: 0, duration: 0.65, ease: 'back.out(1.4)' }, s1t + 0.35);
+      tl.from('#s1-b1', { scale: 0.82, opacity: 0, duration: 0.45, ease: 'back.out(1.8)' }, s1t + 0.7);
+      tl.from('#s1-b2', { scale: 0.82, opacity: 0, duration: 0.45, ease: 'back.out(1.8)' }, s1t + 0.92);
+
+      // ---- SCENE 2 ANIMATIONS (VIRAL SYSTEMS ARCHITECTURE) ----
+      const s2t = 5.34;
+      tl.from('#s2-kicker', { y: -24, opacity: 0, duration: 0.45, ease: 'power3.out' }, s2t + 0.05);
+      tl.from('#s2-char', { x: -70, opacity: 0, duration: 0.65, ease: 'back.out(1.4)' }, s2t + 0.12);
+      tl.from('#s2-board', { scale: 0.94, opacity: 0, duration: 0.55, ease: 'power3.out' }, s2t + 0.18);
+
+      tl.from('#arch-n1', { scale: 0.78, opacity: 0, duration: 0.48, ease: 'back.out(1.7)' }, s2t + 0.4);
+      tl.from('#arch-n2', { scale: 0.78, opacity: 0, duration: 0.48, ease: 'back.out(1.7)' }, s2t + 0.85);
+      tl.from('#arch-n3', { scale: 0.78, opacity: 0, duration: 0.48, ease: 'back.out(1.7)' }, s2t + 1.3);
+      tl.from('#arch-n4', { scale: 0.78, opacity: 0, duration: 0.48, ease: 'back.out(1.7)' }, s2t + 1.75);
+
+      // Draw wires deterministically
+      ['#wire-1', '#wire-2', '#wire-3', '#wire-4'].forEach((w, idx) => {
+        tl.fromTo(
+          w,
+          { strokeDasharray: 200, strokeDashoffset: 200 },
+          { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' },
+          s2t + 0.7 + idx * 0.45
+        );
+      });
+
+      // Animate glowing data packets zipping between nodes
+      tl.fromTo('#pkt-1', { opacity: 0, x: 0 }, { opacity: 1, x: 130, duration: 0.75, ease: 'power1.inOut' }, s2t + 1.15);
+      tl.to('#pkt-1', { opacity: 0, duration: 0.15 }, s2t + 1.9);
+      tl.fromTo('#pkt-2', { opacity: 0, y: 0 }, { opacity: 1, y: 70, duration: 0.7, ease: 'power1.inOut' }, s2t + 1.85);
+      tl.to('#pkt-2', { opacity: 0, duration: 0.15 }, s2t + 2.55);
+      tl.fromTo('#pkt-3', { opacity: 0, x: 0 }, { opacity: 1, x: -130, duration: 0.75, ease: 'power1.inOut' }, s2t + 2.55);
+      tl.to('#pkt-3', { opacity: 0, duration: 0.15 }, s2t + 3.3);
+      tl.fromTo('#pkt-4', { opacity: 0, y: 0 }, { opacity: 1, y: -70, duration: 0.7, ease: 'power1.inOut' }, s2t + 3.3);
+      tl.to('#pkt-4', { opacity: 0, duration: 0.15 }, s2t + 4.0);
+      // Second packet pass for lively systems motion
+      tl.fromTo('#pkt-1', { opacity: 0, x: 0 }, { opacity: 1, x: 130, duration: 0.75, ease: 'power1.inOut' }, s2t + 4.2);
+      tl.fromTo('#pkt-3', { opacity: 0, x: 0 }, { opacity: 1, x: -130, duration: 0.75, ease: 'power1.inOut' }, s2t + 4.8);
+
+      // Gentle breathing on coding character
+      tl.to('#s2-char', { y: -10, duration: 1.8, ease: 'sine.inOut' }, s2t + 1.2);
+      tl.to('#s2-char', { y: 0, duration: 1.8, ease: 'sine.inOut' }, s2t + 3.0);
+
+      // ---- SCENE 3 ANIMATIONS (PRODUCTION STACK) ----
+      const s3t = 12.9;
+      tl.from('#s3-kicker', { y: -24, opacity: 0, duration: 0.45, ease: 'power3.out' }, s3t + 0.05);
+      tl.from('#prod-c1', { y: 65, opacity: 0, duration: 0.6, ease: 'back.out(1.4)' }, s3t + 0.22);
+      tl.from('#prod-c2', { y: 65, opacity: 0, duration: 0.6, ease: 'back.out(1.4)' }, s3t + 0.62);
+      tl.from('#prod-c3', { y: 65, opacity: 0, duration: 0.6, ease: 'back.out(1.4)' }, s3t + 1.02);
+
+      // ---- SCENE 4 ANIMATIONS (3x ORACLE + UNAM + LANGUAGES) ----
+      const s4t = 18.95;
+      tl.from('#s4-kicker', { y: -24, opacity: 0, duration: 0.45, ease: 'power3.out' }, s4t + 0.05);
+      tl.from('#cert-c1', { scale: 0.8, y: 36, opacity: 0, duration: 0.55, ease: 'back.out(1.7)' }, s4t + 0.2);
+      tl.from('#cert-c2', { scale: 0.8, y: 36, opacity: 0, duration: 0.55, ease: 'back.out(1.7)' }, s4t + 0.5);
+      tl.from('#cert-c3', { scale: 0.8, y: 36, opacity: 0, duration: 0.55, ease: 'back.out(1.7)' }, s4t + 0.8);
+      tl.from('#s4-edu', { x: -45, opacity: 0, duration: 0.55, ease: 'power3.out' }, s4t + 1.15);
+      tl.from('#s4-langs', { x: 45, opacity: 0, duration: 0.55, ease: 'power3.out' }, s4t + 1.25);
+      tl.fromTo('#lang-fill-es', { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: 'power3.out' }, s4t + 1.55);
+      tl.fromTo('#lang-fill-en', { scaleX: 0 }, { scaleX: 0.92, duration: 0.8, ease: 'power3.out' }, s4t + 1.75);
+
+      // ---- SCENE 5 ANIMATIONS (FINALE CTA) ----
+      const s5t = 23.64;
+      tl.from('#s5-avatar', { scale: 0.65, opacity: 0, duration: 0.65, ease: 'back.out(1.7)' }, s5t + 0.08);
+      tl.to('#s5-ring', { rotation: 140, duration: 5.98, ease: 'none' }, s5t);
+      tl.from('#s5-card', { x: 60, opacity: 0, duration: 0.65, ease: 'back.out(1.4)' }, s5t + 0.22);
+      tl.from('#s5-url', { scale: 0.82, opacity: 0, duration: 0.5, ease: 'back.out(1.9)' }, s5t + 0.6);
+      tl.to('#s5-url', { scale: 1.04, duration: 0.55, ease: 'sine.inOut' }, s5t + 1.45);
+      tl.to('#s5-url', { scale: 1.0, duration: 0.55, ease: 'sine.inOut' }, s5t + 2.0);
+
+      // Caption pop-in animations (animate child box, never .clip itself)
+      tl.from('#cap-box-1', { y: 18, opacity: 0, duration: 0.3, ease: 'power2.out' }, 0.25);
+      tl.from('#cap-box-2', { y: 18, opacity: 0, duration: 0.3, ease: 'power2.out' }, 5.44);
+      tl.from('#cap-box-3', { y: 18, opacity: 0, duration: 0.3, ease: 'power2.out' }, 13);
+      tl.from('#cap-box-4', { y: 18, opacity: 0, duration: 0.3, ease: 'power2.out' }, 19.05);
+      tl.from('#cap-box-5', { y: 18, opacity: 0, duration: 0.3, ease: 'power2.out' }, 23.74);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['cv-edgar-es'] = tl;
+    </script>
+  </body>
+</html>

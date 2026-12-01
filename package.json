@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "firebase": "^11.1.0",
+    "lucide-react": "^1.84.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -26,5 +27,18 @@
     "typescript": "~5.6.2",
     "typescript-eslint": "^8.18.2",
     "vite": "^6.0.5"
-  }
+  },
+  "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
+  "main": "eslint.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EdgarDelga/Portafolio-EdgarDelgadillo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/EdgarDelga/Portafolio-EdgarDelgadillo/issues"
+  },
+  "homepage": "https://github.com/EdgarDelga/Portafolio-EdgarDelgadillo#readme"
 }

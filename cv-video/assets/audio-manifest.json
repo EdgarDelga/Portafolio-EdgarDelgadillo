@@ -1,0 +1,84 @@
+{
+  "es": {
+    "lang": "es",
+    "totalDuration": 29.5,
+    "segments": [
+      {
+        "id": "s1",
+        "file": "assets/voice-es-s1.mp3",
+        "start": 0.25,
+        "duration": 4.97,
+        "text": "¿Buscas IA y full-stack en un solo perfil? Conoce a Edgar Delgadillo."
+      },
+      {
+        "id": "s2",
+        "file": "assets/voice-es-s2.mp3",
+        "start": 5.44,
+        "duration": 7.34,
+        "text": "En Sinergy Solutions crea sistemas con LLMs, agentes de IA, seguridad OWASP y Oracle Cloud con Kubernetes."
+      },
+      {
+        "id": "s3",
+        "file": "assets/voice-es-s3.mp3",
+        "start": 13,
+        "duration": 5.83,
+        "text": "Tres años en producción con FastAPI, Node, React, Docker, Stripe y apps en Kotlin."
+      },
+      {
+        "id": "s4",
+        "file": "assets/voice-es-s4.mp3",
+        "start": 19.05,
+        "duration": 4.46,
+        "text": "Triple certificado Oracle Cloud en IA y Datos, UNAM e inglés C1."
+      },
+      {
+        "id": "s5",
+        "file": "assets/voice-es-s5.mp3",
+        "start": 23.74,
+        "duration": 5.33,
+        "text": "¿Construimos tu próximo sistema? Visita portafolio-ed punto web punto app."
+      }
+    ]
+  },
+  "en": {
+    "lang": "en",
+    "totalDuration": 28.23,
+    "segments": [
+      {
+        "id": "s1",
+        "file": "assets/voice-en-s1.mp3",
+        "start": 0.25,
+        "duration": 3.65,
+        "text": "Need AI engineering and full-stack power? Meet Edgar Delgadillo."
+      },
+      {
+        "id": "s2",
+        "file": "assets/voice-en-s2.mp3",
+        "start": 4.12,
+        "duration": 6.82,
+        "text": "At Sinergy Solutions, he builds LLM platforms, agentic workflows, OWASP audits, and Oracle Cloud Kubernetes."
+      },
+      {
+        "id": "s3",
+        "file": "assets/voice-en-s3.mp3",
+        "start": 11.15,
+        "duration": 5.78,
+        "text": "Three years shipping FastAPI, Node, React, Docker, Stripe, and native Kotlin apps."
+      },
+      {
+        "id": "s4",
+        "file": "assets/voice-en-s4.mp3",
+        "start": 17.16,
+        "duration": 6.17,
+        "text": "Triple Oracle Cloud certified in GenAI and Data Science, UNAM Engineering, fluent in English and Spanish."
+      },
+      {
+        "id": "s5",
+        "file": "assets/voice-en-s5.mp3",
+        "start": 23.55,
+        "duration": 3.77,
+        "text": "Ready to build your next system? Visit portafolio-ed dot web dot app."
+      }
+    ]
+  }
+}
