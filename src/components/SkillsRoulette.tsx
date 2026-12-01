@@ -22,6 +22,7 @@ import {
   UI_COPY,
 } from '../data/portfolioData';
 import { soundEngine } from '../utils/soundEngine';
+import { trackEvent } from '../utils/analytics';
 
 interface SkillsRouletteProps {
   lang: Language;
@@ -181,6 +182,10 @@ export function SkillsRoulette({ lang, theme }: SkillsRouletteProps) {
       nextIdx = (safeIndex + 1 + Math.floor(Math.random() * (sliceCount - 1))) % sliceCount;
     }
     const turns = 3 + Math.floor(Math.random() * 2);
+    const targetSkill = wheelSkills[nextIdx];
+    if (targetSkill) {
+      trackEvent('roulette_spin', { category: activeCategory, skill: targetSkill.id });
+    }
     rotateToIndex(nextIdx, turns, 2400);
   };
 
@@ -192,6 +197,7 @@ export function SkillsRoulette({ lang, theme }: SkillsRouletteProps) {
 
   const handleFocusFromMatrix = (skillId: string, cat: Exclude<SkillCategoryId, 'spotlight'>) => {
     soundEngine.clearSpinTicks();
+    trackEvent('skill_focus', { category: cat, skill: skillId });
     const currentIdx = wheelSkills.findIndex((s) => s.id === skillId);
     if (currentIdx !== -1) {
       rotateToIndex(currentIdx, 0, 650);

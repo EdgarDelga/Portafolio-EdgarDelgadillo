@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Download, Film, Play } from 'lucide-react';
 import { Language, PROFILE_CONTACT, UI_COPY } from '../data/portfolioData';
 import { soundEngine } from '../utils/soundEngine';
+import { trackEvent } from '../utils/analytics';
 
 interface VideoCvSectionProps {
   lang: Language;
@@ -23,6 +24,7 @@ export function VideoCvSection({ lang }: VideoCvSectionProps) {
 
   const handlePlayOverlay = () => {
     soundEngine.playModal(true);
+    trackEvent('video_cv_play', { video_lang: videoLang });
     setStarted(true);
     window.requestAnimationFrame(() => {
       if (videoRef.current) {
@@ -34,6 +36,7 @@ export function VideoCvSection({ lang }: VideoCvSectionProps) {
   const handleSwitchVideoLang = (next: Language) => {
     if (next === videoLang) return;
     soundEngine.playToggle(next === 'en');
+    trackEvent('video_cv_lang_switch', { video_lang: next });
     setVideoLang(next);
     setStarted(false);
   };

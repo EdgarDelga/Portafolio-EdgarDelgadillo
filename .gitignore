@@ -1,9 +1,23 @@
 # Dependencies
 node_modules/
 
-# Environment variables
+# Build output (never commit compiled bundles that may inline env values)
+dist/
+
+# Environment & credentials (never commit secrets)
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+*serviceAccount*.json
+*credentials*.json
+
+# Firebase local state & logs
+.firebase/
+.firebaserc
+firebase-debug.log*
+firestore-debug.log*
 
 # Logs & OS files
 *.log

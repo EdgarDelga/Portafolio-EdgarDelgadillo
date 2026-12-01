@@ -62,6 +62,7 @@ import { LightboxModal } from './components/LightboxModal';
 import { CursorGlow } from './components/CursorGlow';
 import { VideoCvSection } from './components/VideoCvSection';
 import { soundEngine } from './utils/soundEngine';
+import { initAnalytics, trackEvent } from './utils/analytics';
 
 const PROJECT_IMAGES = {
   imfur: imfurImg,
@@ -141,13 +142,41 @@ export default function App() {
     }
   }, [lang]);
 
-  // Global micro-SFX delegate for clicks & CV downloads (skips elements marked data-sfx="custom")
+  // Initialize privacy-first GA4 & tokenized incoming visit tracking once on load
+  useEffect(() => {
+    initAnalytics(lang, theme);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Global micro-SFX & tokenized GA4 delegate for clicks & downloads (skips SFX on data-sfx="custom")
   useEffect(() => {
     const onGlobalClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
       const interactive = target.closest<HTMLElement>('a, button, [role="button"]');
       if (!interactive || interactive.hasAttribute('disabled')) return;
+
+      if (interactive.matches('a[download]')) {
+        const href = interactive.getAttribute('href') || '';
+        const isVideo = href.endsWith('.mp4');
+        trackEvent(isVideo ? 'video_cv_download' : 'cv_download', {
+          asset_name: href.split('/').pop() || 'unknown',
+        });
+      } else if (interactive.matches('a[href^="http"]')) {
+        const href = interactive.getAttribute('href') || '';
+        if (href.includes('oracle.com')) {
+          trackEvent('certification_verify', { target_host: 'oracle.com' });
+        } else if (href.includes('github.com')) {
+          trackEvent('contact_action', { channel: 'github' });
+        } else if (href.includes('linkedin.com')) {
+          trackEvent('contact_action', { channel: 'linkedin' });
+        }
+      } else if (interactive.matches('a[href^="mailto:"]')) {
+        trackEvent('contact_action', { channel: 'mailto' });
+      } else if (interactive.matches('a[href^="tel:"]')) {
+        trackEvent('contact_action', { channel: 'phone' });
+      }
+
       if (interactive.dataset.sfx === 'custom') return;
 
       if (interactive.matches('a[download]')) {
@@ -244,6 +273,7 @@ export default function App() {
 
   const handleCopyEmail = async () => {
     soundEngine.playSuccess();
+    trackEvent('contact_action', { channel: 'copy_email' });
     try {
       await navigator.clipboard.writeText(PROFILE_CONTACT.email);
       setCopiedEmail(true);
