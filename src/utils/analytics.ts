@@ -119,8 +119,10 @@ export function initAnalytics(initialLang: string, initialTheme: string): void {
 
   activeMeasurementId = rawId;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
+  window.gtag = function gtag() {
+    // GA4 gtag.js strictly requires pushing the native `arguments` object (not an Array)
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
   };
 
   window.gtag('js', new Date());
