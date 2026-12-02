@@ -2484,7 +2484,31 @@ a.contact-item:hover {
 }
 
 /* ---------- RESPONSIVE ---------- */
-@media (max-width: 1240px) {
+@media (max-width: 1380px) {
+  .navbar__inner {
+    gap: 0.55rem;
+  }
+
+  .navbar__link {
+    font-size: 0.81rem;
+    padding: 0.36rem 0.5rem;
+  }
+
+  .segmented-control__icon,
+  .segmented-control__btn--theme span {
+    display: none;
+  }
+
+  .segmented-control__btn--theme {
+    padding: 0.34rem 0.5rem;
+  }
+
+  .navbar__cv-btn {
+    padding: 0.44rem 0.82rem;
+  }
+}
+
+@media (max-width: 1160px) {
   .navbar__links {
     display: none;
   }
